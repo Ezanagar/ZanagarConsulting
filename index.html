@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ertan Zanagar - Professional Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/kTcXUo8d/6xD6X3lQ4Ig6/4qCfyoiE3IiNqeD+lfXvV2lpBKEaU/2U6jFqFluRxIwiuEl5dGdTjFQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Hide overflow to prevent scrollbars during transition */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        header {
+            background: #1e1e1e;
+            color: #ffffff;
+            padding: 20px 0;
+            border-bottom: #996C28 3px solid;
+            text-align: center;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+            nav a:hover {
+                color: #996C28;
+            }
+
+        .showcase {
+            position: relative;
+            height: 100vh;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .showcase-content {
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .showcase img {
+            max-width: 400px;
+            margin: 0 auto 10px;
+        }
+
+        .showcase h1 {
+            font-size: 50px;
+            margin-top: 0;
+        }
+
+        .showcase p {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+
+        .button {
+            display: inline-block;
+            color: #ffffff;
+            background: #996C28;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+            .button:hover {
+                background: #ffffff;
+                color: #996C28;
+            }
+
+        .section {
+            padding: 50px 20px;
+            background: #1e1e1e;
+            margin: 20px 0;
+            border: 2px solid #996C28;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+            .section h2 {
+                font-size: 30px;
+                margin-bottom: 20px;
+            }
+
+            .section h3 {
+                font-size: 24px;
+                margin-top: 20px;
+                color: #996C28;
+                cursor: pointer;
+            }
+
+            .section p, .section ul {
+                font-size: 18px;
+                line-height: 1.6;
+            }
+
+        .about-img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 50%;
+            max-width: 200px;
+        }
+
+        .job {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #2a2a2a;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .job:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            }
+
+            .job ul {
+                list-style-type: disc;
+                padding-left: 20px;
+                display: none;
+            }
+
+            .job.open ul {
+                display: block;
+            }
+
+        footer {
+            background: #121212;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+            footer p {
+                margin: 5px 0;
+            }
+
+            footer a {
+                color: #996C28;
+                text-decoration: none;
+            }
+
+        .loading-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #121212;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            transition: transform 1s;
+        }
+
+            .loading-screen img {
+                max-width: 300px;
+            }
+
+            .loading-screen.slide-out {
+                transform: translateX(100%);
+            }
+
+        #personal {
+            background: url('TOPS.png') no-repeat center center;
+            background-size: contain; /* Ensures the entire image fits within the section */
+            color: #ffffff;
+            position: relative;
+            border: 2px solid #996C28;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+
+
+            #personal::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7); /* Darker overlay */
+                z-index: 1;
+            }
+
+            #personal .container {
+                position: relative;
+                z-index: 2;
+                font-family: 'Georgia', serif;
+            }
+
+            #personal p {
+                background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+                padding: 10px;
+                border-radius: 5px;
+            }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <img src="EZLogo3.png" alt="Loading...">
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#personal">Personal Life</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="showcase">
+        <div class="showcase-content container">
+            <img src="EZLogo3.png" alt="Ertan Zanagar Logo">
+            <h1>Welcome to My Professional Profile</h1>
+            <p>An accomplished IT professional with extensive experience in enterprise architecture, software development, and project management.</p>
+            <a href="#about" class="button">Learn More</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <img src="EZ.JPG" alt="Ertan Zanagar" class="about-img">
+            <p>Accomplished professional with a proven track record in aligning IT strategies with business objectives through effective collaboration with stakeholders. Experienced in designing and implementing architecture frameworks, streamlining processes, and enhancing organizational efficiency.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Core Competencies</h2>
+            <p>With extensive experience in management and technology, I bring a wealth of expertise and a proven track record in the following areas:</p>
+            <ul>
+                <li><strong>Enterprise Architecture</strong>: Designing and implementing robust enterprise architectures to support scalable and efficient business operations.</li>
+                <li><strong>Business Process Improvement</strong>: Leading initiatives to streamline processes, enhance productivity, and optimize business performance.</li>
+                <li><strong>Agile Methodologies</strong>: Applying Agile principles to foster team collaboration, flexibility, and continuous improvement in project delivery.</li>
+                <li><strong>Project Management</strong>: Expert in managing projects from inception to completion, ensuring adherence to budgets, schedules, and timelines.</li>
+                <li><strong>Python Development</strong>: Leveraging Python for automation, data analysis, and solution development.</li>
+                <li><strong>Solution Integration</strong>: Integrating diverse systems and technologies to create cohesive and effective solutions.</li>
+                <li><strong>Web API and REST API</strong>: Developing and managing Web and REST APIs for seamless data exchange and integration.</li>
+                <li><strong>C# and .NET Framework</strong>: Extensive experience with C# and .NET Framework for building robust and scalable applications.</li>
+                <li><strong>Project Budgets, Schedules, and Timelines</strong>: Proficient in managing project financials, schedules, and timelines to ensure successful and timely delivery.</li>
+            </ul>
+            <p>These core competencies highlight my long-standing commitment to excellence in management and technology, underpinned by a deep understanding of industry best practices and a results-oriented approach.</p>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2>Work Experience</h2>
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Technical Program Manager - Blue Yonder</h3>
+                <p>Oct 2022 – Current, Dallas TX</p>
+                <ul>
+                    <li>Proven Program Manager with extensive experience in implementing complex warehouse management systems and labor management systems.</li>
+                    <li>Adept at leading cross-functional teams to deliver projects on time and within budget.</li>
+                    <li>Strong track record of success in identifying and mitigating project risks while ensuring alignment with business goals.</li>
+                    <li>Expertise in coordinating with internal and external stakeholders, including vendors and customers to ensure seamless integration and smooth operation of the warehouse management system.</li>
+                    <li>Strong analytical and problem-solving skills with the ability to make data-driven decisions.</li>
+                    <li>Skilled in project management methodologies including Agile and Waterfall and experienced in using tools such as Jira and SmartSheet to effectively manage project timelines and deliverables.</li>
+                    <li>Identified and mitigated 20+ project risks ensuring 100% alignment with business goals and preventing potential delays and cost overruns.</li>
+                    <li>Implemented Agile and Waterfall methodologies using Jira and SmartSheet resulting in improvement in project timeline adherence.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Technical Program Manager - FarEye</h3>
+                <p>Oct 2021 – Oct 2022, Dallas TX</p>
+                <ul>
+                    <li>Managing a team of Solution Architects, Solution Engineers, and QA teams to deliver SaaS for First Mid and Last mile solutions for enterprises such as DHL Express, Fresh Del Monte, GoFor, and Telegrid (drone delivery).</li>
+                    <li>Ocean Visibility – Fresh Del Monte: This application integrates with ocean carriers to track containers from the port of discharge to the port of destination. The key point of this module is to make sure all vessels/containers are on time in full (OTIF) and if they are delayed the users in the system get alerts. Some of the alerts are Demurrage Alerts, Rollover Alerts, Delay Alerts, and Container Event Notifications.</li>
+                    <li>Successfully integrated with 5 ocean carriers reducing container tracking errors and improving on-time delivery by 15%.</li>
+                    <li>Last Mile – GoFor is one of the largest delivery companies in Canada. Managed the complete lifecycle of their last mile integration with FarEye using restful API integration to incorporate their order management system into FarEye.</li>
+                    <li>DHL Express – Loop optimization and Routing for DHL Express USA. Managed a team of developers and system architects to onboard DHL Express to utilize their drivers to optimize their daily workload for faster and more efficient deliveries.</li>
+                    <li>Optimized routing for DHL Express USA resulting in reduction in delivery times and a 10% increase in efficiency.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Technical Project Manager - One Network Enterprises</h3>
+                <p>Nov 2018 – Oct 2021, Dallas TX</p>
+                <ul>
+                    <li>Managing a team of developers in the USA, India, and Belize to develop and deliver software for the Department of Defense.</li>
+                    <li>Proven track record of success in leading the NOSS (Naval Operational Supply System) project aimed at upgrading obsolete and vulnerable technologies to provide reactive, proactive, and predictive logistics support to Naval Operational Forces.</li>
+                    <li>Lead member of the Department of Defense integration team for the Combat Ammunitions System (CAS) and Cargo Movement Operations System (CMOS).</li>
+                    <li>Proven ability to work closely with the US Air Force team to integrate CAS and CMOS systems with inbound and outbound messages using OneNetwork's platform SDK as well as developing a disconnected client application for the US Air Force using GETAC tables.</li>
+                    <li>Expertise in Java and Eclipse and experience implementing integration code and leading CI/CD using Jenkins.</li>
+                    <li>Technical Project Manager for the USMC Program Manager Ammunition (PM Ammo) logistics support development program.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Software Development Manager/Product Manager - ABC Imaging of Washington Inc</h3>
+                <p>June 2007 – Oct 2018, Irving TX</p>
+                <ul>
+                    <li>Managing a team of software developers using SCRUM methodology to develop software for architectural firms.</li>
+                    <li>Worked closely with project managers, developers, and focus groups to avoid redundancy, minimize expenditures, and improve overall synergy.</li>
+                    <li>Developed long-term and annual brand strategies for current and future products and software tools while working with both customers and global colleagues.</li>
+                    <li>Developed reports and dashboard tools for internal sales data for leadership teams, sales teams, and internal committees.</li>
+                    <li>Served as a conduit between sales teams and marketing teams while creating product training materials and videos.</li>
+                    <li>Both as a senior developer and as a software development manager; implemented a SCRUM methodology workflow to manage a group of developers to deliver .NET C# applications. These applications vary from WPF client tools and cocoa MAC client tools to server applications managing the printing needs of architectural firms throughout the USA.</li>
+                    <li>Worked on converting enterprise dashboard application to a mobile-friendly app to better serve traveling IT personnel.</li>
+                    <li>Designed and managed an iPhone app to allow customers to print images directly from their iPhones to printers on ABC Servers.</li>
+                    <li>Designed and developed a CAD batch printing application in C# to improve the printing process for production printing offices.</li>
+                    <li>Worked with printer manufacturers to implement on-device applications for Konica Minolta, Canon, Xerox, HP PageWide, and Ricoh plotters/multi-function printers.</li>
+                    <li>CI/CL using TeamCity and Octopus.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Enterprise Architect - Countrywide Home Loans / Bank of America</h3>
+                <p>Jan 2007 – June 2007, Plano TX</p>
+                <ul>
+                    <li>Responsible for identifying the company's document imaging strategy and then defining information technology systems architecture to support that strategy.</li>
+                    <li>Managed a team of 40 developers to develop document imaging and capture solutions for the mortgage division.</li>
+                    <li>Created a solution for collecting mortgage application forms via scanning tools to sort, identify, and manage workflow based on automatic forms identification.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Systems Engineer/Senior Developer - Imagine Solutions</h3>
+                <p>Jan 2003 – Jan 2007, Dallas TX</p>
+                <ul>
+                    <li>Developed document imaging and tracking applications for Centex, Wells Fargo, CITI, Ameriprise, and First Horizon Home Loans using C#, VB6, ASP, SQL 2000, ORACLE, and Java Scripting.</li>
+                    <li>Implemented enterprise content management solutions using KOFAX Ascent Capture and FileNet.</li>
+                    <li>Engineered document imaging and workflow strategies for Centex and CITI.</li>
+                    <li>Implemented distributed capture solution for capturing and delivering electronic documents to highly customized back-end imaging repository systems.</li>
+                    <li>Ensured compliance with client and banking industry-regulated privacy policies by designing systems for consumer loan application capture via digital scanners using SSL and client certificates.</li>
+                    <li>Created deployment packages using InstallShield and Wise Solutions.</li>
+                    <li>Implemented Team Foundation Server for the professional services department.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Project Manager/Senior Developer - HealthAxis Inc.</h3>
+                <p>Mar 2000 – Dec 2002, Irving TX</p>
+                <ul>
+                    <li>Managed web development for http://sales.bcbs.com (Blue Cross Blue Shield) and Emergis Online enrollment.</li>
+                    <li>Implemented COM+ development (VB 6.0) using queued components with Biztalk Server, MS SQL 2000, and Orchestration.</li>
+                    <li>Managed a complete life cycle of a project from functional design documents to test planning.</li>
+                    <li>Developed web pages with polling capabilities (using queued components) VB Script development in Web pages.</li>
+                    <li>ASP and JAVA development.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Project Manager/Product Manager - Howard Schultz & Associates</h3>
+                <p>Jan 1999 – Mar 2000, Dallas TX</p>
+                <ul>
+                    <li>Organized a new methodology for software development lifecycle.</li>
+                    <li>Managed several overseas projects.</li>
+                    <li>Was promoted to progressively responsible positions in the IT department. Projects included SQL 7 application, and ORACLE 8i application using VB (ADO connection).</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Senior Programmer Analyst - HealthAxis.com</h3>
+                <p>Oct 1996 – Jan 1999, Irving TX</p>
+                <ul>
+                    <li>Developed interactive voice response systems using Visual Basic and Visual Voice.</li>
+                    <li>Pick Basic programming.</li>
+                    <li>MTS component development in 'n' tier architecture to access legacy databases.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Computer Software Programmer/Analyst - The Software Group Inc.</h3>
+                <p>Mar 1995 – Oct 1996, Plano TX</p>
+                <ul>
+                    <li>Developed UNIX-based software for Local County and Government offices and converted databases from different platforms into VMARK Universe Data Base.</li>
+                    <li>Some projects include Designing Juvenile Probation System, Adult Probation System, and Child Support System databases.</li>
+                    <li>Worked on developing a large Internet server for local county government offices and designing Web pages for county government and appraisal districts with search engines for their databases.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>Research Assistant - University of North Texas Department of Computer Sciences</h3>
+                <p>May 1993 – June 1995, Denton TX</p>
+                <ul>
+                    <li>Assisted in the development of Computer Supported Cooperative Work software.</li>
+                    <li>Set up and maintained a multi-server Local Area Network (LAN).</li>
+                    <li>Developed World Wide Web server for LAST and Psychology Department.</li>
+                    <li>Designed databases using Access and FoxPro.</li>
+                    <li>Helped in maintaining Internet servers.</li>
+                </ul>
+            </div>
+
+            <div class="job" onclick="toggleDetails(this)">
+                <h3>System Administrator - American Telemarketing Specialists</h3>
+                <p>May 1991 – July 1993, Denton TX</p>
+                <ul>
+                    <li>Maintained a large relational database using Foxpro for Unix.</li>
+                    <li>Converted data from different databases into Foxpro.</li>
+                    <li>Set up and maintained a LAN.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="personal" class="section">
+        <div class="container">
+            <h2>Personal Life</h2>
+            <p>Outside of my professional endeavors, I am dedicated to activities that enrich my personal life and community. I run a soccer program called <a href="https://www.glasasoccer.org/topsoccer" style="color: #996C28;">TOPS</a> for children with disabilities , providing an inclusive environment for learning and growth.</p>
+            <p>As a USSF licensed soccer referee, I stay engaged in the sport, promoting fair play and integrity. I also cherish spending time with my family, hiking with my wife and visiting my children in California and Houston, enjoying quality time and creating lasting memories.</p>
+            <p>I value work-life balance, integrating my personal and professional lives to ensure fulfillment and well-being.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <p>Mobile Phone: 972.345.4156</p>
+            <p>Email: <a href="mailto:ertan@zanagar.com" style="color: #996C28;">ertan@zanagar.com</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Ertan Zanagar. All Rights Reserved.</p>
+        <p>Follow me on <a href="https://www.linkedin.com/in/ezanagar/" style="color: #996C28;"><i class="fab fa-linkedin"></i> LinkedIn</a></p>
+    </footer>
+
+    <script>
+        function toggleDetails(jobElement) {
+            jobElement.classList.toggle('open');
+        }
+
+        // Hide loading screen and show the rest of the page
+        function showPage() {
+            document.querySelector('.loading-screen').classList.add('slide-out');
+            setTimeout(() => {
+                document.querySelector('.loading-screen').style.display = 'none';
+                document.querySelector('.showcase-content').style.opacity = '1';
+                document.body.style.overflow = 'auto'; // Restore overflow
+            }, 1000); // Wait for the slide-out animation to complete
+        }
+
+        // Wait for 2 seconds and then show the page
+        setTimeout(showPage, 2000);
+    </script>
+</body>
+</html>

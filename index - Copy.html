@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZ Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding-top: 80px; /* Adjust based on header height */
+            background-color: #000; /* Set main background to black */
+            color: #996C28; /* Set font color to #996C28 */
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(270deg, #1f1f1f, #333, #1f1f1f);
+            background-size: 600% 600%;
+            animation: gradientAnimation 10s ease infinite;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes slideInFromTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-family: 'Montserrat', sans-serif; /* Use Montserrat for logo */
+            text-transform: uppercase;
+            color: #996C28; /* Set font color to #996C28 */
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .section h2 {
+            font-family: 'Montserrat', sans-serif; /* Use Montserrat for section headings */
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 2em;
+            color: #996C28; /* Set font color to #996C28 */
+        }
+
+        p {
+            color: #996C28; /* Set font color to #996C28 */
+        }
+
+        .container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        img {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+            img:hover {
+                transform: scale(1.05);
+            }
+
+        .section {
+            padding: 60px 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        footer {
+            background-color: #1f1f1f;
+            padding: 10px;
+            width: 100%;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+        }
+
+        a {
+            color: #996C28; /* Set font color to #996C28 */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            a:hover {
+                color: #fff;
+            }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .section {
+                padding: 40px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>EZ Consulting</h1>
+    </header>
+    <div class="container">
+        <p>Welcome to EZ Consulting, where innovation meets excellence.</p>
+        <img src="EZ3.png" alt="EZ Consulting Image">
+    </div>
+    <div class="section">
+        <h2>About Us</h2>
+        <p>EZ Consulting is dedicated to providing cutting-edge technology solutions for businesses worldwide.</p>
+    </div>
+    <div class="section">
+        <h2>Our Services</h2>
+        <p>We offer a wide range of services including software development, IT consulting, and more.</p>
+    </div>
+    <div class="section">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us at <a href="mailto:ertan@zanagar.com">ertan@zanagar.com</a>.</p>
+    </div>
+    <footer>
+        &copy; 2024 EZ Consulting. All rights reserved.
+    </footer>
+</body>
+</html>
